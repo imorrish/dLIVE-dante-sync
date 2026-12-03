@@ -1,0 +1,17 @@
+[project]
+name = "mdante-label-sync"
+version = "0.1.0"
+description = "Safely synchronize Allen & Heath desk labels to M-DANTE transmit channel labels"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Ian Morrish" }]
+dependencies = []
+
+[project.scripts]
+mdante-label-sync = "mdante_sync.cli:main"
+
+[build-system]
+requires = []
+build-backend = "_build_backend"
+backend-path = ["."]

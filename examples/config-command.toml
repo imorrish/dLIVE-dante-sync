@@ -1,0 +1,26 @@
+# Command adapter example. The commands are argv arrays: no shell is used.
+# Replace the mock command with your supported Dante API/CLI bridge.
+[source]
+kind = "csv"
+path = "dlive-labels.csv"
+
+[backend]
+kind = "command"
+device = "M-DANTE-EXAMPLE"
+timeout_seconds = 10
+rollback_on_error = true
+list_command = ["python", "scripts/mock_dante_cli.py", "--state", "examples/mock-dante-state.json", "list", "--device", "{device}"]
+set_command = ["python", "scripts/mock_dante_cli.py", "--state", "examples/mock-dante-state.json", "set", "--device", "{device}", "--channel", "{channel}", "--label", "{label}"]
+
+[mapping]
+mode = "csv"
+channels = 64
+path = "patch.csv"
+
+[labels]
+max_length = 31
+ascii_only = true
+space_replacement = "_"
+allowed_pattern = "[^A-Za-z0-9_-]+"
+empty_policy = "keep"
+deduplicate = true
